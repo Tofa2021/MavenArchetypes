@@ -54,12 +54,16 @@
 ---
 
 ## Создание проекта на основе архетипа без установки (через JitPack)
+Перед созданием проекта нужно прописать JitPack в свой файл настроек Maven (`~/.m2/settings.xml`).
+1. Создать профиль.
+2. Добавить внутри него репозиторий с обязательным идентификатором `archetype` и адресом `https://jitpack.io`.
+3. Активировать этот профиль в блоке активных профилей.
 
 ### Вариант А. Через консоль
 Выполните в терминале (в папке, где должен создаться проект):
 
 ```bash
-mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate "-DarchetypeGroupId=com.github.Tofa2021.MavenArchetypes" "-DarchetypeArtifactId=<выбранный-архетип>" "-DarchetypeVersion=<версия-архетипа>" "-DarchetypeRepository=https://jitpack.io" "-DgroupId=<ваш-group-id>" "-DartifactId=<ваш-artifact-id>" "-Dversion=<ваша-версия>" "-DinteractiveMode=false"
+mvn archetype:generate "-DarchetypeGroupId=com.github.Tofa2021.MavenArchetypes" "-DarchetypeArtifactId=<выбранный-архетип>" "-DarchetypeVersion=<версия-архетипа>" "-DgroupId=<ваш-group-id>" "-DartifactId=<ваш-artifact-id>" "-Dversion=<ваша-версия>" "-DinteractiveMode=false"
 ```
 *(Замените `<выбранный-архетип>`, `<версия-архетипа>`, `<ваш-group-id>`, `<ваш-artifact-id>` и `<ваша-версия>` на нужные)*
 
@@ -70,7 +74,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate "-DarchetypeGro
    * **GroupId:** `com.github.Tofa2021.MavenArchetypes`
    * **ArtifactId:** `<выбранный-архетип>`
    * **Version:** `<версия-архетипа>`
-   * **Repository:** `https://jitpack.io`
+   * **Repository:** `https://jitpack.io` *(Можно оставить пустым, если настроены `settings.xml` в `~/.m2`)*
 4. Выберите добавленный архетип из списка и нажмите **Create**.
 
 ---

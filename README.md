@@ -54,12 +54,16 @@ Hexagonal architecture adapted for the Spring Boot ecosystem.
 ---
 
 ## Creating a Project from an Archetype Without Installation (via JitPack)
+You need to include JitPack in your Maven settings (`~/.m2/settings.xml`).
+1. Create a profile.
+2. Add repository with id `archetype` and address `https://jitpack.io`.
+3. Activate the profile in the active profiles block.
 
 ### Option A. Via Console
 Run in your terminal (inside the folder where the project should be created):
 
 ```bash
-mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate "-DarchetypeGroupId=com.github.Tofa2021.MavenArchetypes" "-DarchetypeArtifactId=<selected-archetype>" "-DarchetypeVersion=<archetype-version>" "-DarchetypeRepository=https://jitpack.io" "-DgroupId=<your-group-id>" "-DartifactId=<your-artifact-id>" "-Dversion=<your-version>" "-DinteractiveMode=false"
+mvn archetype:generate "-DarchetypeGroupId=com.github.Tofa2021.MavenArchetypes" "-DarchetypeArtifactId=<selected-archetype>" "-DarchetypeVersion=<archetype-version>" "-DgroupId=<your-group-id>" "-DartifactId=<your-artifact-id>" "-Dversion=<your-version>" "-DinteractiveMode=false"
 ```
 *(Replace `<selected-archetype>`, `<archetype-version>`, `<your-group-id>`, `<your-artifact-id>` and `<your-version>` with the required ones)*
 
@@ -70,7 +74,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate "-DarchetypeGro
    * **GroupId:** `com.github.Tofa2021.MavenArchetypes`
    * **ArtifactId:** `<selected-archetype>`
    * **Version:** `<archetype-version>`
-   * **Repository:** `https://jitpack.io`
+   * **Repository:** `https://jitpack.io` *(Can be left empty if `settings.xml` in `~/.m2` is configured)*
 4. Select the added archetype from the list and click **Create**.
 
 ---
