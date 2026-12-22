@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://w3.org"
+         xmlns="http://apache.org"
+         xsi:schemaLocation="http://apache.org http://apache.org">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.tofa2021</groupId>
+    <artifactId>java-maven-archetypes-parent</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <name>Java Maven Archetypes</name>
+
+    <modules>
+        <module>base-archetype</module>
+        <module>quick-archetype</module>
+        <module>console-menu-archetype</module>
+        <module>hexagonal-archetype</module>
+        <module>spring-layered-archetype</module>
+        <module>spring-hexagonal-archetype</module>
+    </modules>
+</project>
