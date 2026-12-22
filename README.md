@@ -6,7 +6,6 @@ A collection of Maven archetypes for a quick start on Java projects.
 
 * **Group ID (local):** `io.github.tofa2021`
 * **Group ID (JitPack):** `com.github.Tofa2021.MavenArchetypes`
-* **Version:** `1.0.0`
 
 ---
 
@@ -60,9 +59,9 @@ Hexagonal architecture adapted for the Spring Boot ecosystem.
 Run in your terminal (inside the folder where the project should be created):
 
 ```bash
-mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate "-DarchetypeGroupId=com.github.Tofa2021.MavenArchetypes" "-DarchetypeArtifactId=<selected-archetype>" "-DarchetypeVersion=1.0.0" "-DarchetypeRepository=https://jitpack.io" "-DgroupId=com.example" "-DartifactId=my-project" "-Dversion=1.0.0-SNAPSHOT" "-DinteractiveMode=false"
+mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate "-DarchetypeGroupId=com.github.Tofa2021.MavenArchetypes" "-DarchetypeArtifactId=<selected-archetype>" "-DarchetypeVersion=<archetype-version>" "-DarchetypeRepository=https://jitpack.io" "-DgroupId=<your-group-id>" "-DartifactId=<your-artifact-id>" "-Dversion=<your-version>" "-DinteractiveMode=false"
 ```
-*(Replace `<selected-archetype>` and the version with the required ones)*
+*(Replace `<selected-archetype>`, `<archetype-version>`, `<your-group-id>`, `<your-artifact-id>` and `<your-version>` with the required ones)*
 
 ### Option B. Via IntelliJ IDEA
 1. Click **File → New → Project...**
@@ -70,7 +69,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate "-DarchetypeGro
 3. Click **Add...** and enter:
    * **GroupId:** `com.github.Tofa2021.MavenArchetypes`
    * **ArtifactId:** `<selected-archetype>`
-   * **Version:** `1.0.0`
+   * **Version:** `<archetype-version>`
    * **Repository:** `https://jitpack.io`
 4. Select the added archetype from the list and click **Create**.
 
@@ -95,9 +94,9 @@ mvn clean install
 3. Open a terminal in the folder with the downloaded files and run:
 
 ```bash
-mvn install:install-file "-Dfile=<selected-archetype>-1.0.0.jar" "-DpomFile=<selected-archetype>-1.0.0.pom"
+mvn install:install-file "-Dfile=<selected-archetype>-<archetype-version>.jar" "-DpomFile=<selected-archetype>-<archetype-version>.pom"
 ```
-*(Replace `<selected-archetype>` and the version with the required ones)*
+*(Replace `<selected-archetype>` and `<archetype-version>` with the required ones)*
 
 ---
 
@@ -107,9 +106,9 @@ mvn install:install-file "-Dfile=<selected-archetype>-1.0.0.jar" "-DpomFile=<sel
 After installing the archetype, run in the target directory:
 
 ```bash
-mvn archetype:generate "-DarchetypeGroupId=io.github.tofa2021" "-DarchetypeArtifactId=<selected-archetype>" "-DarchetypeVersion=1.0.0" "-DgroupId=com.example" "-DartifactId=my-project" "-Dversion=1.0.0-SNAPSHOT" "-DinteractiveMode=false"
+mvn archetype:generate "-DarchetypeGroupId=io.github.tofa2021" "-DarchetypeArtifactId=<selected-archetype>" "-DarchetypeVersion=<archetype-version>" "-DgroupId=<your-group-id>" "-DartifactId=<your-artifact-id>" "-Dversion=<your-version>" "-DinteractiveMode=false"
 ```
-*(Replace `<selected-archetype>` and the version with the required ones)*
+*(Replace `<selected-archetype>`, `<archetype-version>`, `<your-group-id>`, `<your-artifact-id>` and `<your-version>` with the required ones)*
 
 #### Option B. Via IntelliJ IDEA
 1. Click **File → New → Project...**
@@ -117,5 +116,5 @@ mvn archetype:generate "-DarchetypeGroupId=io.github.tofa2021" "-DarchetypeArtif
 3. Click **Add...** and enter the coordinates of the installed archetype:
    * **GroupId:** `io.github.tofa2021`
    * **ArtifactId:** `<selected-archetype>`
-   * **Version:** `1.0.0`
+   * **Version:** `<archetype-version>`
 4. Select the added archetype from the list and click **Create**.

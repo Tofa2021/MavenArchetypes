@@ -6,7 +6,6 @@
 
 * **Group ID (локальный):** `io.github.tofa2021`
 * **Group ID (JitPack):** `com.github.Tofa2021.MavenArchetypes`
-* **Version:** `1.0.0`
 
 ---
 
@@ -60,9 +59,9 @@
 Выполните в терминале (в папке, где должен создаться проект):
 
 ```bash
-mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate "-DarchetypeGroupId=com.github.Tofa2021.MavenArchetypes" "-DarchetypeArtifactId=<выбранный-архетип>" "-DarchetypeVersion=1.0.0" "-DarchetypeRepository=https://jitpack.io" "-DgroupId=com.example" "-DartifactId=my-project" "-Dversion=1.0.0-SNAPSHOT" "-DinteractiveMode=false"
+mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate "-DarchetypeGroupId=com.github.Tofa2021.MavenArchetypes" "-DarchetypeArtifactId=<выбранный-архетип>" "-DarchetypeVersion=<версия-архетипа>" "-DarchetypeRepository=https://jitpack.io" "-DgroupId=<ваш-group-id>" "-DartifactId=<ваш-artifact-id>" "-Dversion=<ваша-версия>" "-DinteractiveMode=false"
 ```
-*(Замените `<выбранный-архетип>` и версию на нужные)*
+*(Замените `<выбранный-архетип>`, `<версия-архетипа>`, `<ваш-group-id>`, `<ваш-artifact-id>` и `<ваша-версия>` на нужные)*
 
 ### Вариант Б. Через IntelliJ IDEA
 1. Нажмите **File → New → Project...**
@@ -70,7 +69,7 @@ mvn org.apache.maven.plugins:maven-archetype-plugin:2.4:generate "-DarchetypeGro
 3. Нажмите **Add...** и укажите:
    * **GroupId:** `com.github.Tofa2021.MavenArchetypes`
    * **ArtifactId:** `<выбранный-архетип>`
-   * **Version:** `1.0.0`
+   * **Version:** `<версия-архетипа>`
    * **Repository:** `https://jitpack.io`
 4. Выберите добавленный архетип из списка и нажмите **Create**.
 
@@ -95,9 +94,9 @@ mvn clean install
 3. Откройте терминал в папке со скачанными файлами и выполните:
 
 ```bash
-mvn install:install-file "-Dfile=<выбранный-архетип>-1.0.0.jar" "-DpomFile=<выбранный-архетип>-1.0.0.pom"
+mvn install:install-file "-Dfile=<выбранный-архетип>-<версия-архетипа>.jar" "-DpomFile=<выбранный-архетип>-<версия-архетипа>.pom"
 ```
-*(Замените `<выбранный-архетип>` и версию на нужные)*
+*(Замените `<выбранный-архетип>` и `<версия-архетипа>` на нужные)*
 
 ---
 
@@ -107,9 +106,9 @@ mvn install:install-file "-Dfile=<выбранный-архетип>-1.0.0.jar" 
 После установки архетипа выполните в целевой директории:
 
 ```bash
-mvn archetype:generate "-DarchetypeGroupId=io.github.tofa2021" "-DarchetypeArtifactId=<выбранный-архетип>" "-DarchetypeVersion=1.0.0" "-DgroupId=com.example" "-DartifactId=my-project" "-Dversion=1.0.0-SNAPSHOT" "-DinteractiveMode=false"
+mvn archetype:generate "-DarchetypeGroupId=io.github.tofa2021" "-DarchetypeArtifactId=<выбранный-архетип>" "-DarchetypeVersion=<версия-архетипа>" "-DgroupId=<ваш-group-id>" "-DartifactId=<ваш-artifact-id>" "-Dversion=<ваша-версия>" "-DinteractiveMode=false"
 ```
-*(Замените `<выбранный-архетип>` и версию на нужные)*
+*(Замените `<выбранный-архетип>`, `<версия-архетипа>`, `<ваш-group-id>`, `<ваш-artifact-id>` и `<ваша-версия>` на нужные)*
 
 #### Вариант Б. Через IntelliJ IDEA
 1. Нажмите **File → New → Project...**
@@ -117,5 +116,5 @@ mvn archetype:generate "-DarchetypeGroupId=io.github.tofa2021" "-DarchetypeArtif
 3. Нажмите **Add...** и укажите координаты установленного архетипа:
    * **GroupId:** `io.github.tofa2021`
    * **ArtifactId:** `<выбранный-архетип>`
-   * **Version:** `1.0.0`
+   * **Version:** `<версия-архетипа>`
 4. Выберите добавленный архетип из списка и нажмите **Create**.
