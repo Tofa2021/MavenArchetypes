@@ -1,0 +1,43 @@
+name: Build and Draft Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: maven
+
+      - name: Build all Maven archetypes
+        run: mvn clean package -B
+
+      - name: Collect built JARs and POMs
+        run: |
+          mkdir -p release-assets
+          find . -path "*/target/*.jar" ! -name "*original*" -exec cp {} release-assets/ \;
+          for module in base-archetype quick-archetype console-menu-archetype hexagonal-archetype spring-layered-archetype spring-hexagonal-archetype; do
+            VERSION=$(mvn -f $module/pom.xml help:evaluate -Dexpression=project.version -q -DforceStdout)
+            cp "$module/pom.xml" "release-assets/${module}-${VERSION}.pom"
+          done
+
+      - name: Create Draft GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          files: release-assets/*
